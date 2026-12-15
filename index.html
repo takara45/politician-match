@@ -145,8 +145,8 @@ function finish(){
   }).sort((a,b)=>a.dist-b.dist);
   const best=ranked[0];
   const key=vec.map(v=>v>=0?"1":"0").join("");
-  const same=PEOPLE.filter(p=>p.stance.map(v=>v>=0?"1":"0").join("")===key).length;
-  const rarity=Math.max(2,Math.round(76/Math.max(1,same)));
+  const extremity=vec.reduce((a,v)=>a+Math.abs(v),0)/400;
+  const rarity=Math.round(4+extremity*36);
   const type=TYPE_NAMES[key];
   const photo=PHOTOS[best.name]||"";
   const axesHtml=vec.map((v,i)=>{
